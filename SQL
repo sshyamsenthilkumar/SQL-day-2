@@ -1,0 +1,24 @@
+1.ECommerce:
+
+show database;
+use ECommerce;
+show tables;
+create table Shopping (
+    ProductID INT PRIMARY KEY,
+    ProductName VARCHAR(255) NOT NULL,
+    ProductPrice DECIMAL(10, 2) NOT NULL,
+    ShippingCost DECIMAL(10, 2) NOT NULL
+);
+
+______________________ X _______________________
+
+2.
+ 
+ create table Orders (
+    OrderID INT PRIMARY KEY AUTO_INCREMENT,
+    ProductID INT NOT NULL,
+    ProductName VARCHAR(255) NOT NULL,
+    Price DECIMAL(10, 2) NOT NULL,
+    UNIQUE (OrderID),
+    FOREIGN KEY (ProductID) REFERENCES Shopping(ProductID)
+);
